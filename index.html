@@ -183,7 +183,7 @@ section{padding:clamp(80px,12vw,150px) 0}
 .radovi-glava{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
 #radovi{overflow-x:clip}
 .galerija-omot{position:relative}
-.galerija{--karta:clamp(250px,26vw,360px);position:relative;display:flex;gap:clamp(16px,2.4vw,32px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:56px calc(50% - var(--karta) / 2) 36px;margin-inline:calc(50% - 50vw);scrollbar-width:none;cursor:grab;outline:none}
+.galerija{--karta:clamp(250px,26vw,360px);position:relative;display:flex;gap:clamp(16px,2.4vw,32px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:56px calc(50vw - var(--karta) / 2) 36px;margin-inline:calc(50% - 50vw);scrollbar-width:none;cursor:grab;outline:none}
 .galerija::-webkit-scrollbar{display:none}
 .galerija.vuce{cursor:grabbing;scroll-snap-type:none}
 .galerija:focus-visible .aktivna .otvori{outline:3px solid var(--crna);outline-offset:6px}
@@ -734,7 +734,9 @@ galerija.addEventListener("click", e => {
     if (galVuklo){ galerija.classList.remove("vuce"); galOznaci(); galIdi(galAktivna); setTimeout(() => { galVuklo = false; }, 50); }
   });
 }
+galerija.scrollLeft = 0;
 galOznaci();
+addEventListener("load", () => { galerija.scrollLeft = 0; galAktivna = -1; galOznaci(); });
 
 // uvećan prikaz radova
 {
